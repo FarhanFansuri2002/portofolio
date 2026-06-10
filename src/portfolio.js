@@ -34,7 +34,7 @@ const greeting = {
 }
 
 const socialMediaLinks = {
-    github: "https://github.com/FarhanFansuri",
+    github: "https://github.com/FarhanFansuri2002",
     linkedin: "https://www.linkedin.com/in/farhanfansuri2002",
     medium: "http://medium.com/@farhanfansuri2023",
 } // to add any additional social media links check out the README.md or src/icons.js file
