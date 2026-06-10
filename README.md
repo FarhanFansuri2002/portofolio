@@ -6,7 +6,7 @@ Portofolio pribadi yang dibangun menggunakan **Vue.js 3 (Composition API)** dan 
 
 ## 🚀 Fitur Utama
 
-- 💼 **Halaman Portofolio Interaktif** – Menampilkan informasi pribadi, keterampilan, dan proyek-proyek terbaik.  
+- 💼 **Halaman Portofolio Interaktif** – Menampilkan informasi pribadi, keterampilan, dan proyek-proyek terbaik saya.  
 - 🌙 **Dark Mode Support** – Tampilan otomatis mengikuti preferensi sistem atau dapat diatur manual.  
 - ⚡ **Responsif** – Desain sepenuhnya responsif untuk tampilan mobile, tablet, dan desktop.  
 - 🧩 **Struktur Komponen Modular** – Menggunakan pendekatan komponen Vue agar mudah dikembangkan dan dipelihara.  
