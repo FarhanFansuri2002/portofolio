@@ -161,6 +161,15 @@ export default {
   ],
   "works": [
     {
+      "projectName": "AssetFlow",
+      "yearCompleted": "2026",
+      "description": "AssetFlow adalah aplikasi berbasis web untuk membantu organisasi mengelola, memantau, dan melacak aset teknologi informasi secara terpusat. Aplikasi ini menyediakan fitur inventaris aset, pengelolaan peminjaman, pemeliharaan, serta pencatatan aktivitas untuk meningkatkan efisiensi operasional, akurasi data, dan akuntabilitas pengelolaan aset.",
+      "techStack": "Vue.JS, Golang",
+      "links": [],
+      "imageLink": "images/assetflow.png",
+      "alignLeft": false
+    },
+    {
       "projectName": "HartZorg : Cardiovascular AI App ",
       "yearCompleted": "2025",
       "description": "Cardiovascular AI APP project adalah project berbasis AI yang digunakan untuk mendeteksi apakah seseorang berpotensi memiliki penyakit kardiovascular. Aplikasi tesebut dilengkapi dengan chatbot yang bisa membantu menjawab pertanyaan seputar cardiovascular.",
