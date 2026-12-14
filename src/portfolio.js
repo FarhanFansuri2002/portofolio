@@ -1,4 +1,5 @@
 import { reactive, watch } from 'vue'
+import savedPortfolio from './portfolio-overrides.js'
 
 // --- 🎨 Site Styling ---
 
@@ -340,12 +341,15 @@ const mergeDefaults = (defaults, saved) => {
 }
 
 const loadPortfolio = () => {
+	let browserSaved = null
     try {
         const saved = localStorage.getItem(PORTFOLIO_STORAGE_KEY)
-        return mergeDefaults(defaultPortfolio, saved ? JSON.parse(saved) : null)
+        browserSaved = saved ? JSON.parse(saved) : null
     } catch {
-        return mergeDefaults(defaultPortfolio, null)
+        browserSaved = null
     }
+
+	return mergeDefaults(mergeDefaults(defaultPortfolio, browserSaved), savedPortfolio)
 }
 
 const portfolio = reactive(loadPortfolio())
