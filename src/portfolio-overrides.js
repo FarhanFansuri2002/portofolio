@@ -167,7 +167,7 @@ export default {
       "techStack": "Vue.JS, Golang",
       "links": [],
       "imageLink": "images/assetflow.png",
-      "alignLeft": false
+      "alignLeft": true
     },
     {
       "projectName": "HartZorg : Cardiovascular AI App ",
