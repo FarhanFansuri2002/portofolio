@@ -165,7 +165,13 @@ export default {
       "yearCompleted": "2026",
       "description": "AssetFlow adalah aplikasi berbasis web untuk membantu organisasi mengelola, memantau, dan melacak aset teknologi informasi secara terpusat. Aplikasi ini menyediakan fitur inventaris aset, pengelolaan peminjaman, pemeliharaan, serta pencatatan aktivitas untuk meningkatkan efisiensi operasional, akurasi data, dan akuntabilitas pengelolaan aset.",
       "techStack": "Vue.JS, Golang",
-      "links": [],
+      "links": [
+        {
+          "label": "",
+          "type": "git",
+          "url": "https://github.com/FarhanFansuri2002/assetflow.git"
+        }
+      ],
       "imageLink": "images/assetflow.png",
       "alignLeft": true
     },
