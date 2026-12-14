@@ -45,7 +45,7 @@ const visible = props.transitions.active && window.matchMedia('(prefers-reduced-
 let toggleShowMore = () => {
     showMore.value = !showMore.value
     if (!showMore.value) {
-        router.push('/#work-section')
+        router.push({ path: router.currentRoute.value.path, hash: '#work-section' })
     }
 }
 

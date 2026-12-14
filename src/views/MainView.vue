@@ -43,8 +43,6 @@
 
 						<ExperienceView :content="portfolio.experiences" :transitions="portfolio.transitions" />
 
-						<WorkView :content="portfolio.works" :transitions="portfolio.transitions" />
-
 						<ContactView :content="portfolio.contact" :transitions="portfolio.transitions" />
 
 						<footer class="hidden text-center md:block mb-5">
@@ -73,7 +71,6 @@ import Navbar from '../components/Navbar.vue'
 import LandingView from './LandingView.vue'
 import AboutView from './AboutView.vue'
 import ExperienceView from './ExperienceView.vue'
-import WorkView from './WorkView.vue'
 import ContactView from './ContactView.vue'
 import SplashView from './SplashView.vue'
 

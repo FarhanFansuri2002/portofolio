@@ -284,8 +284,6 @@ const archiveLink = "https://github.com/mimaishel?tab=repositories"
 const navigation = [
     { label: "Home", to: "/#landing-page", type: "route" },
     { label: "Portfolio", to: "/apps", type: "route" },
-    { label: "Documentation", to: "/documentation", type: "route" },
-    { label: "Security Lab", to: "/security-lab", type: "route" },
     { label: "Resume", to: "", type: "resume" }
 ]
 

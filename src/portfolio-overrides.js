@@ -39,16 +39,6 @@ export default {
       "type": "route"
     },
     {
-      "label": "Documentation",
-      "to": "/documentation",
-      "type": "route"
-    },
-    {
-      "label": "Security Lab",
-      "to": "/security-lab",
-      "type": "route"
-    },
-    {
       "label": "Resume",
       "to": "",
       "type": "resume"

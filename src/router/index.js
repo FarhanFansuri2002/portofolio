@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import MainView from '../views/MainView.vue'
-import AppsView from '../views/AppsView.vue'
+import PortfolioView from '../views/PortfolioView.vue'
 import TodoAppView from '../views/apps/TodoAppView.vue'
 import FinanceAppView from '../views/apps/FinanceAppView.vue'
 import EcommerceAppView from '../views/apps/EcommerceAppView.vue'
@@ -31,7 +31,7 @@ const router = createRouter({
         {
             path: '/apps',
             name: 'apps',
-            component: AppsView
+            component: PortfolioView
         },
         {
             path: '/apps/todo',
