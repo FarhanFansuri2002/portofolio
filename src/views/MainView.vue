@@ -43,6 +43,8 @@
 
 						<ExperienceView :content="portfolio.experiences" :transitions="portfolio.transitions" />
 
+						<OrganizationAchievementView :organizations="portfolio.organizationExperiences" :achievements="portfolio.achievements" />
+
 						<ContactView :content="portfolio.contact" :transitions="portfolio.transitions" />
 
 						<footer class="hidden text-center md:block mb-5">
@@ -71,6 +73,7 @@ import Navbar from '../components/Navbar.vue'
 import LandingView from './LandingView.vue'
 import AboutView from './AboutView.vue'
 import ExperienceView from './ExperienceView.vue'
+import OrganizationAchievementView from './OrganizationAchievementView.vue'
 import ContactView from './ContactView.vue'
 import SplashView from './SplashView.vue'
 

@@ -6,6 +6,8 @@ const sections = [
     { id: 'profile', label: 'Profil' },
     { id: 'about', label: 'Tentang' },
     { id: 'experience', label: 'Pengalaman' },
+    { id: 'organizations', label: 'Organisasi' },
+    { id: 'achievements', label: 'Prestasi' },
     { id: 'projects', label: 'Proyek' },
     { id: 'navigation', label: 'Navigasi' },
     { id: 'contact', label: 'Kontak' }
@@ -25,10 +27,7 @@ const biographyText = computed({
     get: () => draft.value.about.autobiography.join('\n\n'),
     set: (value) => { draft.value.about.autobiography = value.split(/\n\s*\n/).filter((paragraph) => paragraph.trim()) }
 })
-const techStackText = computed({
-    get: () => draft.value.about.techStack.join('\n'),
-    set: (value) => { draft.value.about.techStack = value.split('\n').map((item) => item.trim()).filter(Boolean) }
-})
+const newTechnology = ref('')
 const contactNotesText = computed({
     get: () => draft.value.contact.externalLink.note.join('\n'),
     set: (value) => { draft.value.contact.externalLink.note = value.split('\n').filter((line) => line.trim()) }
@@ -90,8 +89,39 @@ const newProject = () => ({
 
 const addExperience = () => draft.value.experiences.unshift(newExperience())
 const removeExperience = (index) => draft.value.experiences.splice(index, 1)
+const newOrganization = () => ({
+    title: 'Pengalaman organisasi baru',
+    organization: '',
+    role: '',
+    period: '',
+    description: '',
+    imageLink: 'images/bangkit.jpg',
+    imageAlt: 'Gambar pengalaman organisasi'
+})
+const addOrganization = () => draft.value.organizationExperiences.unshift(newOrganization())
+const removeOrganization = (index) => draft.value.organizationExperiences.splice(index, 1)
+const newAchievement = () => ({
+    title: 'Prestasi baru',
+    issuer: '',
+    year: '',
+    description: '',
+    imageLink: 'images/version_edtech_pic.png',
+    imageAlt: 'Gambar prestasi'
+})
+const addAchievement = () => draft.value.achievements.unshift(newAchievement())
+const removeAchievement = (index) => draft.value.achievements.splice(index, 1)
 const addProject = () => draft.value.works.unshift(newProject())
 const removeProject = (index) => draft.value.works.splice(index, 1)
+
+const addTechnology = () => {
+    const technology = newTechnology.value.trim()
+    if (!technology) return
+    if (!draft.value.about.techStack.some((item) => item.toLowerCase() === technology.toLowerCase())) {
+        draft.value.about.techStack.push(technology)
+    }
+    newTechnology.value = ''
+}
+const removeTechnology = (index) => draft.value.about.techStack.splice(index, 1)
 
 const getExperienceBullets = (experience) => (experience.content ?? []).flatMap((section) => section.bulletPoints ?? []).join('\n')
 const setExperienceBullets = (experience, value) => {
@@ -223,7 +253,19 @@ const resetContent = async () => {
                         <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Pisahkan paragraf dengan satu baris kosong, dan teknologi dengan baris baru.</p>
                     </div>
                     <label :class="labelClass">Biografi<textarea v-model="biographyText" rows="9" :class="fieldClass" /></label>
-                    <label :class="labelClass">Tech stack<textarea v-model="techStackText" rows="6" :class="fieldClass" /></label>
+                    <div class="space-y-3">
+                        <label for="new-technology" :class="labelClass">Teknologi yang digunakan</label>
+                        <div class="flex flex-col gap-2 sm:flex-row">
+                            <input id="new-technology" v-model="newTechnology" :class="fieldClass" placeholder="Contoh: TypeScript" @keydown.enter.prevent="addTechnology" />
+                            <button class="shrink-0 bg-teal-800 px-4 py-2 text-sm text-white hover:bg-teal-900" @click="addTechnology">Tambah teknologi</button>
+                        </div>
+                        <ul class="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+                            <li v-for="(technology, index) in draft.about.techStack" :key="`${technology}-${index}`" class="flex items-center justify-between gap-3 py-2 text-sm">
+                                <span>{{ technology }}</span>
+                                <button class="text-rose-700 hover:underline dark:text-rose-300" :aria-label="`Hapus ${technology}`" @click="removeTechnology(index)">Hapus</button>
+                            </li>
+                        </ul>
+                    </div>
                     <div class="grid gap-5 sm:grid-cols-3">
                         <label :class="labelClass">Foto 1<input v-model="draft.about.photo1Link" :class="fieldClass" /></label>
                         <label :class="labelClass">Foto 2<input v-model="draft.about.photo2Link" :class="fieldClass" /></label>
@@ -255,6 +297,57 @@ const resetContent = async () => {
                         <label :class="labelClass" class="mt-4">Keahlian, pisahkan dengan koma<input :value="getHashtags(experience)" :class="fieldClass" placeholder="Vue.js, JavaScript, CSS" @input="setHashtags(experience, $event.target.value)" /></label>
                     </article>
                     <p v-if="draft.experiences.length === 0" class="py-8 text-center text-sm text-slate-500">Belum ada pengalaman.</p>
+                </div>
+
+                <div v-else-if="activeSection === 'organizations'" class="space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-bold">Pengalaman organisasi</h2>
+                            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Kelola peran organisasi dan gambar yang tampil di landing page.</p>
+                        </div>
+                        <button class="bg-teal-800 px-3 py-2 text-sm text-white hover:bg-teal-900" @click="addOrganization">Tambah organisasi</button>
+                    </div>
+                    <article v-for="(item, index) in draft.organizationExperiences" :key="index" class="border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
+                        <div class="mb-4 flex items-center justify-between gap-3">
+                            <h3 class="font-semibold">Organisasi {{ index + 1 }}</h3>
+                            <button class="text-sm text-rose-700 hover:underline dark:text-rose-300" @click="removeOrganization(index)">Hapus</button>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <label :class="labelClass">Judul<input v-model="item.title" :class="fieldClass" /></label>
+                            <label :class="labelClass">Nama organisasi<input v-model="item.organization" :class="fieldClass" /></label>
+                            <label :class="labelClass">Peran<input v-model="item.role" :class="fieldClass" /></label>
+                            <label :class="labelClass">Periode<input v-model="item.period" :class="fieldClass" placeholder="2024 - 2025" /></label>
+                            <label :class="labelClass">Gambar (path di assets)<input v-model="item.imageLink" :class="fieldClass" placeholder="images/organization.jpg" /></label>
+                            <label :class="labelClass">Teks alternatif gambar<input v-model="item.imageAlt" :class="fieldClass" /></label>
+                        </div>
+                        <label :class="labelClass" class="mt-4">Deskripsi<textarea v-model="item.description" rows="3" :class="fieldClass" /></label>
+                    </article>
+                    <p v-if="draft.organizationExperiences.length === 0" class="py-8 text-center text-sm text-slate-500">Belum ada pengalaman organisasi.</p>
+                </div>
+
+                <div v-else-if="activeSection === 'achievements'" class="space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-bold">Prestasi</h2>
+                            <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Kelola pencapaian dan gambar yang tampil di landing page.</p>
+                        </div>
+                        <button class="bg-teal-800 px-3 py-2 text-sm text-white hover:bg-teal-900" @click="addAchievement">Tambah prestasi</button>
+                    </div>
+                    <article v-for="(item, index) in draft.achievements" :key="index" class="border border-slate-200 p-4 dark:border-slate-700 sm:p-5">
+                        <div class="mb-4 flex items-center justify-between gap-3">
+                            <h3 class="font-semibold">Prestasi {{ index + 1 }}</h3>
+                            <button class="text-sm text-rose-700 hover:underline dark:text-rose-300" @click="removeAchievement(index)">Hapus</button>
+                        </div>
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <label :class="labelClass">Nama prestasi<input v-model="item.title" :class="fieldClass" /></label>
+                            <label :class="labelClass">Penyelenggara<input v-model="item.issuer" :class="fieldClass" /></label>
+                            <label :class="labelClass">Tahun<input v-model="item.year" :class="fieldClass" /></label>
+                            <label :class="labelClass">Gambar (path di assets)<input v-model="item.imageLink" :class="fieldClass" placeholder="images/achievement.png" /></label>
+                            <label :class="labelClass">Teks alternatif gambar<input v-model="item.imageAlt" :class="fieldClass" /></label>
+                        </div>
+                        <label :class="labelClass" class="mt-4">Deskripsi<textarea v-model="item.description" rows="3" :class="fieldClass" /></label>
+                    </article>
+                    <p v-if="draft.achievements.length === 0" class="py-8 text-center text-sm text-slate-500">Belum ada prestasi.</p>
                 </div>
 
                 <div v-else-if="activeSection === 'projects'" class="space-y-5">

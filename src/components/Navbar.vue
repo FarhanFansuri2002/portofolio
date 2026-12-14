@@ -1,12 +1,12 @@
 <template>
     <nav class="block w-full sticky top-0 z-10 transition-all duration-300" :class="{ '-translate-y-full absolute': !showNavbar }" id="navbar">
         <!-- Navbar Body -->
-        <div class="flex flex-wrap items-center justify-between px-9 md:py-4 bg-white/[.95] text-slate-800 dark:bg-slate-900 dark:text-slate-200 backdrop-blur-sm transition-shadow duration-300" :class="{ 'shadow-lg dark:bg-slate-900/[.9]': !hideNavShadow }">
+        <div class="flex flex-nowrap items-center justify-between px-4 pt-4 pb-2 sm:px-6 md:px-9 md:py-4 bg-white/[.95] text-slate-800 dark:bg-slate-900 dark:text-slate-200 backdrop-blur-sm transition-shadow duration-300" :class="{ 'shadow-lg dark:bg-slate-900/[.9]': !hideNavShadow }">
             <!-- Logo -->
             <router-link to="/#landing-page">
                 <div class="transition-all motion-reduce:transition-none duration-500 opacity-100 blur-0">
                     <div v-if="!portfolio.greeting.logo.custom">
-                        <img :src="getImageUrl(portfolio.greeting.logo.link)" class="scale-50 md:scale-25 origin-left drop-shadow-lg" id="logo-img"/>
+                        <img :src="getImageUrl(portfolio.greeting.logo.link)" class="block h-auto w-40 max-w-full origin-left drop-shadow-lg" id="logo-img"/>
                     </div>
                     <!-- Custom Logo -->
                     <div v-else>
@@ -19,7 +19,7 @@
                 </div>
             </router-link>
 
-            <button @click="dropDownActive = !dropDownActive" class="inline-flex items-center p-2 ml-3 text-sm text-gray-500 xl:hidden transition-all motion-reduce:transition-none duration-500 opacity-100 blur-0">
+            <button @click="dropDownActive = !dropDownActive" class="inline-flex shrink-0 items-center p-2 ml-3 text-sm text-gray-500 xl:hidden transition-all motion-reduce:transition-none duration-500 opacity-100 blur-0">
                 <div v-if="!dropDownActive">
                     <Bars2Icon class="h-10 w-10 dark:fill-slate-300"/>
                 </div>

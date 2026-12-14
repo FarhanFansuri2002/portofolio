@@ -20,7 +20,7 @@ export default {
       "link": "images/logo.png",
       "custom": false
     },
-    "portraitLink": "images/profile.jpeg"
+    "portraitLink": "images/profil.jpeg"
   },
   "socialMediaLinks": {
     "github": "https://github.com/FarhanFansuri2002",
@@ -119,6 +119,44 @@ export default {
         "Sass",
         "Bootstrap"
       ]
+    }
+  ],
+  "organizationExperiences": [
+    {
+      "title": "UKM Interdisciplinary Scientific Research (ISR)",
+      "organization": "Departemen Kewirausahaan",
+      "role": "Anggota",
+      "period": "2020 - 2021",
+      "description": "Interdisciplinary Scientific Research (ISR) merupakan suatu kelompok studi di bidang  penalaran dan penelitian di lingkup kampus Universitas Pembangunan Nasional “ Veteran” Yogyakarta. ",
+      "imageLink": "images/isr.jpeg",
+      "imageAlt": "Gambar placeholder pengalaman organisasi 1"
+    },
+    {
+      "title": "Multimedia Community",
+      "organization": "Divisi Desain",
+      "role": "Anggota",
+      "period": "2021 - 2022",
+      "description": "Multimedia community atau MMC adalah salah satu komunitas yang ada di prodi Informatika UPN \"Veteran\" Yogyakarta, komunitas ini bergerak di bidang multimedia dan sekarang memiliki 5 divisi aktif, yaitu Fotografi, Videografi, Desain Grafis, Game, dan Humas.",
+      "imageLink": "images/mmc.jpeg",
+      "imageAlt": "Gambar placeholder pengalaman organisasi 2"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "1st Winner",
+      "issuer": "IBM Skillbuilds for AI and Cybersecurity",
+      "year": "2024",
+      "description": "Awarded for securing the top position in the IBM Skillbuilds competition focused on Artificial Intelligence and Cybersecurity.",
+      "imageLink": "images/ibm1.jpeg",
+      "imageAlt": "Gambar placeholder prestasi 1"
+    },
+    {
+      "title": "Top 50 Capstone Teams ",
+      "issuer": "Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka",
+      "year": "2023",
+      "description": "Bangkit 2023 Machine Learning's TOP 50 capstone boasts an exclusive selection of the brightest minds, standing out among 639 teams.",
+      "imageLink": "images/top50.png",
+      "imageAlt": "Gambar placeholder prestasi 2"
     }
   ],
   "works": [

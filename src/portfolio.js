@@ -124,6 +124,46 @@ const experiences = [
     
 ]
 
+const organizationExperiences = [
+    {
+        title: "Pengalaman Organisasi 1",
+        organization: "Nama organisasi dapat diganti",
+        role: "Anggota",
+        period: "2024 - 2025",
+        description: "Deskripsi sementara. Ganti dengan peran, kegiatan, dan kontribusi organisasi yang sebenarnya.",
+        imageLink: "images/bangkit.jpg",
+        imageAlt: "Gambar placeholder pengalaman organisasi 1"
+    },
+    {
+        title: "Pengalaman Organisasi 2",
+        organization: "Nama komunitas dapat diganti",
+        role: "Volunteer",
+        period: "2023 - 2024",
+        description: "Deskripsi sementara. Tambahkan kegiatan dan dampak yang ingin ditampilkan.",
+        imageLink: "images/webdevportfolio_pic.png",
+        imageAlt: "Gambar placeholder pengalaman organisasi 2"
+    }
+]
+
+const achievements = [
+    {
+        title: "Prestasi 1",
+        issuer: "Nama penghargaan atau kompetisi",
+        year: "2025",
+        description: "Deskripsi sementara untuk pencapaian. Ganti dengan detail penghargaan yang sebenarnya.",
+        imageLink: "images/version_edtech_pic.png",
+        imageAlt: "Gambar placeholder prestasi 1"
+    },
+    {
+        title: "Prestasi 2",
+        issuer: "Nama penyelenggara",
+        year: "2024",
+        description: "Deskripsi sementara untuk pencapaian kedua. Tambahkan konteks dan hasil yang diraih.",
+        imageLink: "images/portfolio_pic.png",
+        imageAlt: "Gambar placeholder prestasi 2"
+    }
+]
+
 // --- 💻 Work Section ---
 const works = [
     {
@@ -313,6 +353,8 @@ const defaultPortfolio = {
     navigation,
     about,
     experiences,
+    organizationExperiences,
+    achievements,
     works,
     archiveLink,
     contact
