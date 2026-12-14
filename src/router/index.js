@@ -13,10 +13,16 @@ import SecurityLabHomeView from '../views/security/SecurityLabHomeView.vue'
 import SecurityLabDetailView from '../views/security/SecurityLabDetailView.vue'
 import DocsHome from '../views/documentation/DocsHome.vue'
 import DocsDetail from '../views/documentation/DocsDetail.vue'
+import ManageView from '../views/ManageView.vue'
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
+        ...(import.meta.env.DEV ? [{
+            path: '/manage',
+            name: 'manage',
+            component: ManageView
+        }] : []),
         {
             path: '/',
             name: 'main',
@@ -117,6 +123,12 @@ const router = createRouter({
 
         return { top: 0 }
     },
+})
+
+router.beforeEach((to) => {
+    if (!import.meta.env.DEV && to.path === '/manage') {
+        return '/'
+    }
 })
 
 let isScrollingUp = (elem_id) => {

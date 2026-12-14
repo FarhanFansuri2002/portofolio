@@ -4,7 +4,7 @@
         <div class="flex flex-wrap items-center justify-between px-9 md:py-4 bg-white/[.95] text-slate-800 dark:bg-slate-900 dark:text-slate-200 backdrop-blur-sm transition-shadow duration-300" :class="{ 'shadow-lg dark:bg-slate-900/[.9]': !hideNavShadow }">
             <!-- Logo -->
             <router-link to="/#landing-page">
-                <div :class="['transition-all motion-reduce:transition-none duration-500', showTransition ? 'opacity-1 blur-0' : 'opacity-0 blur-sm']">
+                <div class="transition-all motion-reduce:transition-none duration-500 opacity-100 blur-0">
                     <div v-if="!portfolio.greeting.logo.custom">
                         <img :src="getImageUrl(portfolio.greeting.logo.link)" class="scale-50 md:scale-25 origin-left drop-shadow-lg" id="logo-img"/>
                     </div>
@@ -19,7 +19,7 @@
                 </div>
             </router-link>
 
-            <button @click="dropDownActive = !dropDownActive" :class="['inline-flex items-center p-2 ml-3 text-sm text-gray-500 xl:hidden transition-all motion-reduce:transition-none duration-500', showTransition ? 'opacity-1 blur-0' : 'opacity-0 blur-sm']">
+            <button @click="dropDownActive = !dropDownActive" class="inline-flex items-center p-2 ml-3 text-sm text-gray-500 xl:hidden transition-all motion-reduce:transition-none duration-500 opacity-100 blur-0">
                 <div v-if="!dropDownActive">
                     <Bars2Icon class="h-10 w-10 dark:fill-slate-300"/>
                 </div>
@@ -30,24 +30,12 @@
 
             <div class="hidden w-full xl:block xl:w-auto items-center" id="navbar-default">
                 <ul class="font-medium flex flex-col p-4 xl:p-0 mt-4 xl:flex-row xl:space-x-8 xl:mt-0">
-                    <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[50ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
-                        <router-link class="block py-2 pl-3 pr-4 text-slate-700 hover:text-link-color dark:text-slate-200" to="/#landing-page">Home</router-link>
+                    <li v-for="(item, index) in portfolio.navigation" :key="`${item.type}-${index}`" class="transition-all motion-reduce:transition-none duration-500 translate-y-0 opacity-100">
+                        <a v-if="item.type === 'resume'" :href="portfolio.greeting.resumeLink" target="_blank" rel="noreferrer" class="block py-2 px-6 bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color transition ease-in-out hover:bg-button-color hover:text-white hover:dark:text-slate-300 focus:bg-button-color focus:text-white active:bg-button-color active:text-white duration-300">{{ item.label }}</a>
+                        <a v-else-if="isExternalNavigation(item)" :href="item.to" target="_blank" rel="noreferrer" class="block py-2 pl-3 pr-4 text-slate-700 hover:text-link-color dark:text-slate-200">{{ item.label }}</a>
+                        <router-link v-else :to="item.to || '/'" class="block py-2 pl-3 pr-4 text-slate-700 hover:text-link-color dark:text-slate-200">{{ item.label }}</router-link>
                     </li>
-                    <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[200ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
-                        <router-link class="block py-2 pl-3 pr-4 text-slate-700 hover:text-link-color dark:text-slate-200" to="/apps">Portfolio</router-link>
-                    </li>
-                    <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[250ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
-                        <router-link class="block py-2 pl-3 pr-4 text-slate-700 hover:text-link-color dark:text-slate-200" to="/documentation">Documentation</router-link>
-                    </li>
-                    <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[280ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
-                        <router-link class="block py-2 pl-3 pr-4 text-slate-700 hover:text-link-color dark:text-slate-200" to="/security-lab">Security Lab</router-link>
-                    </li>
-                    <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[300ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
-                        <a :href="portfolio.greeting.resumeLink" target="_blank">
-                            <button class="block py-2 px-6 bg-transparent border border-button-color shadow-sm shadow-button-color text-button-color transition ease-in-out hover:bg-button-color hover:text-white hover:dark:text-slate-300 focus:bg-button-color focus:text-white active:bg-button-color active:text-white duration-300">Resume</button>
-                        </a>
-                    </li>
-                    <li :class="['transition-all motion-reduce:transition-none duration-500 delay-[300ms]', showTransition ? 'translate-y-0 opacity-1' : '-translate-y-4 opacity-0']">
+                    <li class="transition-all motion-reduce:transition-none duration-500 delay-[300ms] translate-y-0 opacity-100">
                         <button v-if="darkModeActive" class="block py-2" @click="$emit('toggle-dark')">
                             <MoonIcon class="h-7 w-7 text-slate-300 hover:text-button-color"/>
                         </button>
@@ -63,22 +51,10 @@
         <NavTransition>
             <div v-show="dropDownActive" class="block w-full absolute xl:hidden px-9 pb-4 bg-white/[.95] text-slate-800 dark:bg-slate-900/[.92] dark:text-slate-200 backdrop-blur-sm">
                 <ul>
-                    <li>
-                        <router-link class="block py-5 text-slate-700 hover:text-link-color dark:text-slate-200" to="/#landing-page">🏠 Home</router-link>
-                    </li>
-                    <li>
-                        <router-link class="block py-5 text-slate-700 hover:text-link-color dark:text-slate-200" to="/apps">🧩 Portfolio</router-link>
-                    </li>
-                    <li>
-                        <router-link class="block py-5 text-slate-700 hover:text-link-color dark:text-slate-200" to="/documentation">📚 Documentation</router-link>
-                    </li>
-                    <li>
-                        <router-link class="block py-5 text-slate-700 hover:text-link-color dark:text-slate-200" to="/security-lab">🔐 Security Lab</router-link>
-                    </li>
-                    <li>
-                        <a :href="portfolio.greeting.resumeLink" target="_blank">
-                            <button class="block w-full text-center bg-button-color py-2 px-6 mt-5 shadow-sm shadow-button-color focus:bg-button-color focus:text-white active:bg-button-color active:text-white text-white">Resume</button>
-                        </a>
+                    <li v-for="(item, index) in portfolio.navigation" :key="`${item.type}-${index}`">
+                        <a v-if="item.type === 'resume'" :href="portfolio.greeting.resumeLink" target="_blank" rel="noreferrer" class="block w-full text-center bg-button-color py-2 px-6 mt-5 shadow-sm shadow-button-color focus:bg-button-color focus:text-white active:bg-button-color active:text-white text-white">{{ item.label }}</a>
+                        <a v-else-if="isExternalNavigation(item)" class="block py-5 text-slate-700 hover:text-link-color dark:text-slate-200" :href="item.to" target="_blank" rel="noreferrer">{{ item.label }}</a>
+                        <router-link v-else class="block py-5 text-slate-700 hover:text-link-color dark:text-slate-200" :to="item.to || '/'">{{ item.label }}</router-link>
                     </li>
                     <li>
                         <div class="block w-full text-center py-2 mt-5">
@@ -106,6 +82,7 @@ import FotoProfile from '../assets/images/profile.jpeg'
 const dropDownActive = ref(false)
 const showNavbar = ref(true)
 const prevScrollPosition = ref(0)
+const isExternalNavigation = (item) => item.type === 'url' || /^https?:\/\//i.test(item.to || '')
 
 const hideNavShadow = ref(true)
 

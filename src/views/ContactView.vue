@@ -10,7 +10,7 @@
                 <iframe :src="content.formEmbedLink" frameborder="0" marginheight="0" marginwidth="0" class="mb-10 min-h-screen w-full">Loading...</iframe>
             </div>
             <div v-else class="space-y-8 mx-auto">
-                <h1 class="text-3xl font-extrabold text-center">Get in Touch</h1>
+                <h1 class="text-3xl font-extrabold text-center">{{ content.externalLink.shortTitle }}</h1>
                 <p v-for="msg in content.externalLink.note" class="text-slate-500 dark:text-slate-300">{{ msg }}<br/></p>
                 <div class="flex flex-col sm:flex-row items-center justify-center space-y-5 sm:space-x-5">
                     <template v-if="content.externalLink.link.email">

@@ -66,7 +66,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import Navbar from '../components/Navbar.vue'
@@ -92,11 +92,11 @@ onMounted(() => {
 })
 
 // Social Media Links
-const githubLink = portfolio.socialMediaLinks.github
-const linkedinLink = portfolio.socialMediaLinks.linkedin
-const mediumLink = portfolio.socialMediaLinks.medium
-const stackoverflowLink = portfolio.socialMediaLinks.stackoverflow
-const xTwitterLink = portfolio.socialMediaLinks.xtwitter;
+const githubLink = computed(() => portfolio.socialMediaLinks.github)
+const linkedinLink = computed(() => portfolio.socialMediaLinks.linkedin)
+const mediumLink = computed(() => portfolio.socialMediaLinks.medium)
+const stackoverflowLink = computed(() => portfolio.socialMediaLinks.stackoverflow)
+const xTwitterLink = computed(() => portfolio.socialMediaLinks.xtwitter)
 
 const splashScreen = () => {
 	if (portfolio.splashScreen) {

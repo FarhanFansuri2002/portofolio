@@ -1,3 +1,5 @@
+import { reactive, watch } from 'vue'
+
 // --- 🎨 Site Styling ---
 
 // Colors (recommendation: choose a color suitable for dark and light modes)
@@ -278,6 +280,14 @@ const works = [
 
 const archiveLink = "https://github.com/mimaishel?tab=repositories"
 
+const navigation = [
+    { label: "Home", to: "/#landing-page", type: "route" },
+    { label: "Portfolio", to: "/apps", type: "route" },
+    { label: "Documentation", to: "/documentation", type: "route" },
+    { label: "Security Lab", to: "/security-lab", type: "route" },
+    { label: "Resume", to: "", type: "resume" }
+]
+
 // --- 📭 Contact Section ---
 // 2 Options available - Choose 1
 const contact = {
@@ -295,15 +305,69 @@ const contact = {
     formEmbedLink: "" // inclusion of this link will take precedance
 }
 
-export default {
+const defaultPortfolio = {
     colors,
     transitions,
     splashScreen,
     greeting,
     socialMediaLinks,
+    navigation,
     about,
     experiences,
     works,
     archiveLink,
     contact
 }
+
+export const PORTFOLIO_STORAGE_KEY = 'portfolio_content'
+
+const mergeDefaults = (defaults, saved) => {
+    if (Array.isArray(defaults)) {
+        return JSON.parse(JSON.stringify(Array.isArray(saved) ? saved : defaults))
+    }
+
+    if (defaults && typeof defaults === 'object') {
+        const merged = { ...defaults, ...(saved && typeof saved === 'object' ? saved : {}) }
+        for (const key of Object.keys(defaults)) {
+            if (defaults[key] && typeof defaults[key] === 'object') {
+                merged[key] = mergeDefaults(defaults[key], saved?.[key])
+            }
+        }
+        return merged
+    }
+
+    return saved === undefined ? defaults : saved
+}
+
+const loadPortfolio = () => {
+    try {
+        const saved = localStorage.getItem(PORTFOLIO_STORAGE_KEY)
+        return mergeDefaults(defaultPortfolio, saved ? JSON.parse(saved) : null)
+    } catch {
+        return mergeDefaults(defaultPortfolio, null)
+    }
+}
+
+const portfolio = reactive(loadPortfolio())
+
+watch(portfolio, (value) => {
+    try {
+        localStorage.setItem(PORTFOLIO_STORAGE_KEY, JSON.stringify(value))
+    } catch (error) {
+        console.error('Unable to save portfolio content locally.', error)
+    }
+}, { deep: true })
+
+export const restorePortfolio = () => {
+    Object.assign(portfolio, mergeDefaults(defaultPortfolio, null))
+}
+
+export const replacePortfolio = (content) => {
+    if (!content || typeof content !== 'object' || Array.isArray(content)) {
+        throw new Error('The imported file must contain a JSON object.')
+    }
+
+    Object.assign(portfolio, mergeDefaults(defaultPortfolio, content))
+}
+
+export default portfolio
